@@ -74,6 +74,27 @@ details[open] summary{border-radius:6px 6px 0 0;background:#1e3a5f}
 </style>
 </head>
 <body>
+<script>
+(function(){
+var ua = navigator.userAgent || '';
+if (ua.indexOf('WhatsApp') > -1 || ua.indexOf('FBAN') > -1 || ua.indexOf('FBAV') > -1 || ua.indexOf('Instagram') > -1 || (ua.indexOf('wv') > -1 && ua.indexOf('Android') > -1)) {
+  var url = window.location.href;
+  // Tentar abrir no navegador externo
+  if (ua.indexOf('Android') > -1) {
+    window.location.href = 'intent://' + url.replace(/https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end;';
+  } else {
+    // iOS - não tem intent, mostra aviso
+    document.addEventListener('DOMContentLoaded', function(){
+      var d = document.createElement('div');
+      d.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:#1a1a2e;z-index:9999;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;font-family:sans-serif';
+      d.innerHTML = '<div style="color:#fff"><h2 style="color:#a855f7;margin-bottom:15px">\u26a0\ufe0f Abra no navegador</h2><p style="color:#94a3b8;margin-bottom:20px">Este arquivo precisa ser aberto no Chrome ou Safari para funcionar corretamente.</p><p style="color:#eee">Toque nos 3 pontinhos (\u22ee) acima e selecione <b>\"Abrir no navegador\"</b></p><br><a href="'+url+'" target="_blank" style="background:#a855f7;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold">Tentar abrir no navegador</a></div>';
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+  }
+}
+})();
+</script>
+
 <div class="container">
 <h1>📂 Catálogo GIFs — Exercícios Femininos</h1>
 <p class="subtitle">Visão única consolidada com traduções PT-BR</p>
